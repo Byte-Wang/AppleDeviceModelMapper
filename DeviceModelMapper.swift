@@ -1,12 +1,11 @@
 import Foundation
-import UIKit
 
 public enum DeviceType: String {
     case iPhone, iPad, iPod, appleTV, appleWatch, simulator, unknown
 }
 
-public struct DeviceInfo {
-    public static let identifier: String = {
+public struct DeviceModelMapper {
+    public static let deviceIdentifier: String = {
         var systemInfo = utsname()
         uname(&systemInfo)
         let machineMirror = Mirror(reflecting: systemInfo.machine)
@@ -16,6 +15,9 @@ public struct DeviceInfo {
         }
         return identifier
     }()
+    
+    // 保持向后兼容
+    public static let identifier: String = deviceIdentifier
 
     private static let deviceMap: [String: String] = [
         // MARK: - iPhone
@@ -282,20 +284,26 @@ public struct DeviceInfo {
         
     ]
 
-    public static var name: String {
-        if let name = deviceMap[identifier] {
+    public static var deviceName: String {
+        if let name = deviceMap[deviceIdentifier] {
             return name
         }
-        return "Unknown Device (\(identifier))"
+        return "Unknown Device (\(deviceIdentifier))"
     }
+    
+    // 保持向后兼容
+    public static var name: String { deviceName }
 
-    public static var type: DeviceType {
-        if identifier.hasPrefix("iPhone") { return .iPhone }
-        if identifier.hasPrefix("iPad") { return .iPad }
-        if identifier.hasPrefix("iPod") { return .iPod }
-        if identifier.hasPrefix("AppleTV") { return .appleTV }
-        if identifier.hasPrefix("Watch") { return .appleWatch }
-        if ["i386", "x86_64", "arm64"].contains(identifier) { return .simulator }
+    public static var deviceType: DeviceType {
+        if deviceIdentifier.hasPrefix("iPhone") { return .iPhone }
+        if deviceIdentifier.hasPrefix("iPad") { return .iPad }
+        if deviceIdentifier.hasPrefix("iPod") { return .iPod }
+        if deviceIdentifier.hasPrefix("AppleTV") { return .appleTV }
+        if deviceIdentifier.hasPrefix("Watch") { return .appleWatch }
+        if ["i386", "x86_64", "arm64"].contains(deviceIdentifier) { return .simulator }
         return .unknown
     }
+    
+    // 保持向后兼容
+    public static var type: DeviceType { deviceType }
 }

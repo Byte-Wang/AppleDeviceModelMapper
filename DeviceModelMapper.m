@@ -286,4 +286,22 @@
     return name ?: [NSString stringWithFormat:@"Unknown Device (%@)", identifier];
 }
 
++ (DeviceType)deviceType {
+    NSString *identifier = [self deviceIdentifier];
+    if ([identifier hasPrefix:@"iPhone"]) {
+        return DeviceTypeiPhone;
+    } else if ([identifier hasPrefix:@"iPad"]) {
+        return DeviceTypeiPad;
+    } else if ([identifier hasPrefix:@"iPod"]) {
+        return DeviceTypeiPod;
+    } else if ([identifier hasPrefix:@"AppleTV"]) {
+        return DeviceTypeAppleTV;
+    } else if ([identifier hasPrefix:@"Watch"]) {
+        return DeviceTypeAppleWatch;
+    } else if ([identifier isEqualToString:@"i386"] || [identifier isEqualToString:@"x86_64"] || [identifier isEqualToString:@"arm64"]) {
+        return DeviceTypeSimulator;
+    }
+    return DeviceTypeUnknown;
+}
+
 @end
