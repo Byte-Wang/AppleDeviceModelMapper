@@ -1,110 +1,99 @@
 # Apple Device Model Mapper
 
-This repository provides a utility to map Apple device model identifiers (such as "iPhone17,1") to human-readable device names (such as "iPhone 16"). It supports both Objective-C and Swift languages for use in iOS, macOS, and other Apple platform projects.
+> 用于将苹果设备的内部型号（如 "iPhone17,1"）映射为用户友好的设备名称（如 "iPhone 16 Pro"）
 
-## Features
+> A tool to map Apple device internal models (e.g., "iPhone17,1") to user-friendly device names (e.g., "iPhone 16 Pro")
 
-- **Dual Language Support**: Available in both Objective-C and Swift
-- **Comprehensive Device Coverage**: Includes iPhone, iPad, iPod, Apple TV, and Apple Watch models
-- **Up-to-date**: Includes the latest device models (as of 2026)
-- **Easy to Use**: Simple API for retrieving device information
+## 功能特点 | Features
 
-## Supported Devices
+- ✅ 支持 Objective-C 和 Swift 双语言实现
+- ✅ 全面覆盖 iPhone、iPad、iPod、Apple TV、Apple Watch 等设备
+- ✅ 包含最新的苹果设备型号映射
+- ✅ 简单易用的 API 接口
 
-### iPhone
-- iPhone 2G to iPhone 16 Series
-- All Pro and Plus models
-- All SE generations
+## 支持设备 | Supported Devices
 
-### iPad
-- iPad (1st gen) to iPad (11th gen)
-- iPad mini (1st gen) to iPad mini (7th gen)
-- iPad Air (1st gen) to iPad Air (6th gen)
-- iPad Pro models (all sizes and generations)
+- **iPhone** (iPhone 2G 至 iPhone 17 Air)
+- **iPad** (标准款、Air、Mini、Pro 系列)
+- **iPod** (iPod Touch 1 至 7 代)
+- **Apple TV** (Apple TV 1 至 4K 3)
+- **Apple Watch** (Series 1 至 11、SE、Ultra 系列)
 
-### iPod
-- iPod touch (1st gen) to iPod touch (7th gen)
+## 安装 | Installation
 
-### Apple TV
-- Apple TV (1st gen) to Apple TV 4K (4th gen)
-- Apple TV HD
+将以下文件添加到您的项目中：
 
-### Apple Watch
-- Apple Watch (1st gen) to Apple Watch Series 10
-- All SE generations
-- All Ultra generations
+- `DeviceModelMapper.h` 和 `DeviceModelMapper.m` (Objective-C)
+- `DeviceModelMapper.swift` (Swift)
 
-## Usage
+## 使用方法 | Usage
 
 ### Objective-C
 
-1. Import the header file:
 ```objc
+// 导入头文件
 #import "DeviceModelMapper.h"
-```
 
-2. Get the device name:
-```objc
+// 获取设备名称
 NSString *deviceName = [DeviceModelMapper deviceName];
-// Example output: "iPhone 16 Pro Max"
-```
+NSLog(@"当前设备: %@", deviceName);
 
-3. Get the device identifier:
-```objc
-NSString *deviceIdentifier = [DeviceModelMapper deviceIdentifier];
-// Example output: "iPhone17,4"
+// 获取设备类型
+DeviceType deviceType = [DeviceModelMapper deviceType];
 ```
 
 ### Swift
 
-1. Import the module:
 ```swift
+// 导入模块
 import Foundation
+
+// 获取设备名称
+let deviceName = DeviceModelMapper.name
+print("当前设备: \(deviceName)")
+
+// 获取设备类型
+let deviceType = DeviceModelMapper.type
 ```
 
-2. Get the device information:
-```swift
-// Get device name
-let deviceName = DeviceInfo.name
-// Example output: "iPhone 16 Pro Max"
+## 文件结构 | File Structure
 
-// Get device identifier
-let deviceIdentifier = DeviceInfo.identifier
-// Example output: "iPhone17,4"
-
-// Get device type
-let deviceType = DeviceInfo.type
-// Example output: .iPhone
+```
+AppleDeviceModelMapper/
+├── DeviceModelMapper.h      # Objective-C 头文件
+├── DeviceModelMapper.m      # Objective-C 实现
+├── DeviceModelMapper.swift  # Swift 实现
+└── README.md               # 项目说明文档
 ```
 
-## Files
+## 更新日志 | Changelog
 
-- `DeviceModelMapper.h` - Objective-C header file
-- `DeviceModelMapper.m` - Objective-C implementation
-- `DeviceModelMapper.swift` - Swift implementation
+### 2026-01-14
+- 更新了 iPhone 16 系列设备映射
+- 补充了 iPad Pro (M4/M5)、iPad Air (M2/M3) 等最新 iPad 型号
+- 更新了 Apple Watch Series 11、SE 3、Ultra 3 型号
+- 优化了设备命名格式的一致性
 
-## How to Update
+## 如何贡献 | How to Contribute
 
-To update the device mappings with new models:
+1. Fork 本仓库
+2. 创建您的特性分支 (`git checkout -b feature/AmazingFeature`)
+3. 提交您的更改 (`git commit -m 'Add some AmazingFeature'`)
+4. 推送到分支 (`git push origin feature/AmazingFeature`)
+5. 开启一个 Pull Request
 
-1. Find the new device model identifier (e.g., "iPhone17,1")
-2. Add the mapping to both `DeviceModelMapper.m` and `DeviceModelMapper.swift`
-3. Follow the existing format for consistency
+## 更新设备映射 | Update Device Mapping
 
-## Device Identifiers
+当苹果发布新设备时，您可以通过以下方式更新映射表：
 
-Apple devices use unique model identifiers that can be retrieved using the `uname()` system call. This utility translates these identifiers into user-friendly names.
+1. 找到新设备的内部型号（如 "iPhone18,1"）
+2. 在 `DeviceModelMapper.m` 和 `DeviceModelMapper.swift` 中添加对应的映射条目
+3. 保持两个文件的映射内容一致
 
-Example identifiers:
-- `iPhone17,1` = iPhone 16
-- `iPad15,1` = iPad mini (7th gen)
-- `Watch8,1` = Apple Watch Series 10 - 41mm (GPS)
-- `AppleTV15,1` = Apple TV 4K (4th gen)
+## 许可证 | License
 
-## License
+本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情
 
-This project is open source and available under the MIT License.
+## 联系方式 | Contact
 
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request with updated device mappings or improvements.
+如有问题或建议，欢迎提交 Issue 或 Pull Request。
