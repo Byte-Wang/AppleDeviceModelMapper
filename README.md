@@ -48,10 +48,7 @@ print("设备型号: \(deviceModel)")
 // 获取设备类型
 let deviceType = DeviceModelMapper.deviceType
 
-// 兼容旧版本API（可选）
-let legacyDeviceName = DeviceModelMapper.name
-let legacyDeviceType = DeviceModelMapper.type
-let legacyIdentifier = DeviceModelMapper.identifier
+
 ```
 
 ## 支持设备 | Supported Devices

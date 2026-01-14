@@ -15,9 +15,6 @@ public struct DeviceModelMapper {
         }
         return identifier
     }()
-    
-    // 保持向后兼容
-    public static let identifier: String = deviceIdentifier
 
     private static let deviceMap: [String: String] = [
         // MARK: - iPhone
@@ -290,9 +287,6 @@ public struct DeviceModelMapper {
         }
         return "Unknown Device (\(deviceIdentifier))"
     }
-    
-    // 保持向后兼容
-    public static var name: String { deviceName }
 
     public static var deviceType: DeviceType {
         if deviceIdentifier.hasPrefix("iPhone") { return .iPhone }
@@ -303,7 +297,4 @@ public struct DeviceModelMapper {
         if ["i386", "x86_64", "arm64"].contains(deviceIdentifier) { return .simulator }
         return .unknown
     }
-    
-    // 保持向后兼容
-    public static var type: DeviceType { deviceType }
 }
